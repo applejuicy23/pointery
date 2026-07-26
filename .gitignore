@@ -1,0 +1,39 @@
+﻿## .NET build output
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.userprefs
+.vs/
+*.DotSettings.user
+project.lock.json
+artifacts/
+TestResults/
+*.nupkg
+*.snupkg
+
+## Publish / local builds
+publish/
+out/
+dist/
+
+## OS / IDE
+Thumbs.db
+Desktop.ini
+.DS_Store
+.idea/
+*.swp
+*~
+
+## Secrets / machine-specific
+*.local.json
+.env
+.env.*
+
+## Personal scratch notes (not for the repo)
+NOTES.md
+ideas.md
+*.scratch.md
+offtop*.md
