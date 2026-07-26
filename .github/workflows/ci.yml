@@ -1,0 +1,42 @@
+name: ci
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  build-and-smoke:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Restore
+        run: dotnet restore Pointery.sln
+
+      - name: Build
+        run: dotnet build Pointery.sln -c Release --no-restore
+
+      - name: Smoke start Pointery
+        shell: pwsh
+        run: |
+          $exe = "src/Pointery/bin/Release/net8.0-windows/Pointery.exe"
+          if (-not (Test-Path $exe)) {
+            throw "Pointery.exe not found at $exe"
+          }
+
+          $proc = Start-Process -FilePath (Resolve-Path $exe) -PassThru
+          Start-Sleep -Seconds 8
+
+          if ($proc.HasExited) {
+            throw "Pointery exited early with code $($proc.ExitCode)"
+          }
+
+          Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue
+          Write-Host "Smoke OK — process stayed up and was closed cleanly."
