@@ -12,6 +12,10 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
+    <Version>0.1.0</Version>
+    <AssemblyTitle>Pointery</AssemblyTitle>
+    <Product>Pointery</Product>
+    <Description>Windows mouse pointer packs — backup, import, one-click apply</Description>
   </PropertyGroup>
 
 </Project>
